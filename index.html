@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14283f">
+<meta name="description" content="CapitalFlow - Investment and capital management">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CapitalFlow</title>
+<style>
+:root{--navy:#14283f;--navy2:#1d3854;--gold:#d6b56d;--bg:#f3f5f8;--ink:#172536;--muted:#718096;--green:#16845b;--line:#e5eaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:24px 20px 30px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:1px solid #8c794d;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px}
+h1{font-size:22px;letter-spacing:.5px;margin:0}.sub{font-size:10px;letter-spacing:1.5px;color:#c4d0dc;margin-top:3px;direction:ltr;text-align:right}
+.wrap{max-width:720px;margin:auto;padding:0 16px 36px}.hero{margin-top:-13px;background:#fff;border-radius:18px;padding:19px;box-shadow:0 8px 24px #14283f12}
+.eyebrow{font-size:12px;color:var(--muted)}.capital{font-size:32px;font-weight:800;color:var(--green);margin:4px 0 15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#f7f9fb;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;margin-top:5px;font-size:16px}
+.section{margin-top:24px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}h2{font-size:16px;margin:0}.pill{font-size:11px;background:#eaf4ef;color:var(--green);padding:5px 9px;border-radius:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.ref{font-size:11px;color:var(--muted);direction:ltr}.amount{font-size:18px;font-weight:750}.date{font-size:13px;color:#526174;margin-top:5px}.status{font-size:11px;border-radius:20px;padding:5px 9px;background:#fff4df;color:#9a6711;white-space:nowrap}.status.paid{background:#e8f5ee;color:var(--green)}
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.part{background:#f7f9fb;padding:9px;border-radius:10px}.part small{display:block;color:var(--muted);font-size:10px}.part b{font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:650;font-size:12px;cursor:pointer}.primary{background:var(--navy);color:white}.light{background:#edf1f5;color:var(--navy)}.danger{background:#fff0ef;color:#b33b32}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input{width:100%;border:1px solid #dce3eb;border-radius:10px;padding:11px;font-size:15px;background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}.footer{text-align:center;color:#8793a2;font-size:10px;margin:24px 0}
+.install{display:none;background:#fff8e9;border:1px solid #f0dfb8;border-radius:12px;padding:12px;margin:16px 0;font-size:12px;line-height:1.7}.install button{margin-top:8px}
+@media(min-width:600px){header{padding-right:max(20px,calc((100% - 688px)/2));padding-left:max(20px,calc((100% - 688px)/2))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">↗</div><div><h1>CapitalFlow</h1><div class="sub">INVESTMENT & CAPITAL MANAGEMENT</div></div></div>
+</div></header>
+<main class="wrap">
+ <div class="install" id="installBox">يمكن تثبيت CapitalFlow على هاتفك ليعمل كتطبيق مستقل.<br><button class="btn primary" id="installBtn">تثبيت التطبيق</button></div>
+ <section class="hero">
+  <div class="eyebrow">إجمالي رأس المال المودع</div>
+  <div class="capital" id="capital">50,000 ج.م</div>
+  <div class="stats">
+   <div class="stat"><small>إجمالي المبلغ المستهدف استرداده</small><b id="target">75,000 ج.م</b></div>
+   <div class="stat"><small>قيمة كل دفعة</small><b id="installment">25,000 ج.م</b></div>
+   <div class="stat"><small>إجمالي المحصل</small><b id="collected">0 ج.م</b></div>
+   <div class="stat"><small>المتبقي للتحصيل</small><b id="remaining">75,000 ج.م</b></div>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>ملخص الاستثمار</h2><span class="pill">مدة سنة</span></div>
+  <div class="panel">
+   <div class="row"><span>رأس المال الأصلي</span><b id="principal">50,000 ج.م</b></div>
+   <div class="row" style="margin-top:10px"><span>الربح المتوقع</span><b id="profit" style="color:var(--green)">25,000 ج.م</b></div>
+   <div class="row" style="margin-top:10px"><span>نسبة العائد على رأس المال</span><b>50%</b></div>
+   <div class="note">تقسيم كل دفعة بالتناسب: ⅔ استرداد رأس مال و⅓ ربح. تم ضبط آخر قرش في الدفعة الأخيرة لضمان تطابق الإجماليات.</div>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>جدول الاستحقاقات</h2><span class="pill" id="count">3 دفعات</span></div>
+  <div id="schedule"></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>إعدادات الحساب</h2></div>
+  <div class="panel">
+   <div class="grid2">
+    <div class="field"><label>تاريخ الإيداع</label><input type="date" id="depositDate"></div>
+    <div class="field"><label>رأس المال (ج.م)</label><input type="number" id="depositAmount" min="0"></div>
+    <div class="field"><label>إجمالي المستهدف استرداده (ج.م)</label><input type="number" id="totalTarget" min="0"></div>
+    <div class="field"><label>قيمة الدفعة (ج.م)</label><input type="number" id="paymentAmount" min="1"></div>
+    <div class="field"><label>أول تاريخ استحقاق</label><input type="date" id="firstDate"></div>
+    <div class="field"><label>الفاصل بين الدفعات (بالشهور)</label><input type="number" id="interval" min="1"></div>
+   </div>
+   <button class="btn primary" style="width:100%" onclick="saveSettings()">حفظ الإعدادات وإعادة توزيع الجدول</button>
+   <div class="note">بيانات النسخة الحالية محفوظة محليًا على هذا الهاتف والمتصفح. لا تحذف بيانات المتصفح أو ملفات الموقع قبل عمل نسخة احتياطية مستقبلًا.</div>
+  </div>
+ </section>
+ <div class="footer">CAPITALFLOW · PERSONAL INVESTMENT TRACKER · VERSION 0.2</div>
+</main>
+<script>
+const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(Number(n)||0)+' ج.م';
+let data=JSON.parse(localStorage.getItem('capitalflow_v2')||'null')||{
+ depositDate:'2026-12-13',depositAmount:50000,totalTarget:75000,paymentAmount:25000,firstDate:'2027-01-01',interval:4,
+ items:[
+ {ref:'CF-001',date:'2027-01-01',amount:25000,principal:16666.67,profit:8333.33,paid:false},
+ {ref:'CF-002',date:'2027-05-01',amount:25000,principal:16666.67,profit:8333.33,paid:false},
+ {ref:'CF-003',date:'2027-09-01',amount:25000,principal:16666.66,profit:8333.34,paid:false}
+ ]};
+function persist(){localStorage.setItem('capitalflow_v2',JSON.stringify(data));render()}
+function distribute(){
+ let n=Math.ceil(data.totalTarget/data.paymentAmount), remainingPrincipal=data.depositAmount, remainingProfit=data.totalTarget-data.depositAmount;
+ let oldPaid=new Map(data.items.map(x=>[x.ref,x.paid]));
+ data.items=Array.from({length:n},(_,i)=>{
+  let amount=Math.min(data.paymentAmount,Math.round((data.totalTarget-i*data.paymentAmount)*100)/100);
+  let principal=i===n-1?Math.round(remainingPrincipal*100)/100:Math.min(remainingPrincipal,Math.round(amount*data.depositAmount/data.totalTarget*100)/100);
+  let profit=Math.round((amount-principal)*100)/100;
+  remainingPrincipal=Math.round((remainingPrincipal-principal)*100)/100;remainingProfit=Math.round((remainingProfit-profit)*100)/100;
+  return {ref:'CF-'+String(i+1).padStart(3,'0'),date:addMonths(data.firstDate,i*data.interval),amount,principal,profit,paid:oldPaid.get('CF-'+String(i+1).padStart(3,'0'))||false};
+ });
+}
+function render(){
+ let collected=data.items.filter(x=>x.paid).reduce((s,x)=>s+x.amount,0);
+ document.getElementById('capital').textContent=fmt(data.depositAmount);
+ document.getElementById('target').textContent=fmt(data.totalTarget);
+ document.getElementById('installment').textContent=fmt(data.paymentAmount);
+ document.getElementById('collected').textContent=fmt(collected);
+ document.getElementById('remaining').textContent=fmt(data.totalTarget-collected);
+ document.getElementById('principal').textContent=fmt(data.depositAmount);
+ document.getElementById('profit').textContent=fmt(data.totalTarget-data.depositAmount);
+ document.getElementById('count').textContent=data.items.length+' دفعات';
+ for(let [id,key] of [['depositDate','depositDate'],['depositAmount','depositAmount'],['totalTarget','totalTarget'],['paymentAmount','paymentAmount'],['firstDate','firstDate'],['interval','interval']])document.getElementById(id).value=data[key];
+ document.getElementById('schedule').innerHTML=data.items.map((x,i)=>`
+ <article class="card">
+  <div class="row"><span class="ref">${x.ref}</span><span class="status ${x.paid?'paid':''}">${x.paid?'تم تأكيد التحصيل':'في انتظار التحصيل'}</span></div>
+  <div class="row" style="margin-top:10px"><div><div class="amount">${fmt(x.amount)}</div><div class="date">${new Date(x.date+'T00:00:00').toLocaleDateString('en-GB')}</div></div><button class="btn light" onclick="editItem(${i})">تعديل التاريخ/المبلغ</button></div>
+  <div class="breakdown"><div class="part"><small>استرداد رأس المال</small><b>${fmt(x.principal)}</b></div><div class="part"><small>الربح</small><b>${fmt(x.profit)}</b></div></div>
+  <div class="actions"><button class="btn ${x.paid?'light':'primary'}" onclick="togglePaid(${i})">${x.paid?'إلغاء تأكيد التحصيل':'تأكيد التحصيل'}</button></div>
+ </article>`).join('');
+}
+function addMonths(date,months){let d=new Date(date+'T00:00:00');let day=d.getDate();d.setMonth(d.getMonth()+months);if(d.getDate()<day)d.setDate(0);return d.toISOString().slice(0,10)}
+function togglePaid(i){data.items[i].paid=!data.items[i].paid;persist()}
+function editItem(i){let x=data.items[i],date=prompt('تاريخ الاستحقاق YYYY-MM-DD',x.date);if(date===null)return;let amount=Number(prompt('قيمة الدفعة بالجنيه',x.amount));if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!(amount>0)){alert('راجع التاريخ والمبلغ');return}x.date=date;x.amount=amount;x.principal=Math.min(x.principal,amount);x.profit=Math.max(0,amount-x.principal);persist()}
+function saveSettings(){
+ let d=document.getElementById('depositDate').value,cap=Number(document.getElementById('depositAmount').value),target=Number(document.getElementById('totalTarget').value),pay=Number(document.getElementById('paymentAmount').value),first=document.getElementById('firstDate').value,interval=Number(document.getElementById('interval').value);
+ if(!d||!first||cap<=0||target<cap||pay<=0||interval<1){alert('راجع البيانات: إجمالي الاسترداد يجب ألا يقل عن رأس المال.');return}
+ data.depositDate=d;data.depositAmount=cap;data.totalTarget=target;data.paymentAmount=pay;data.firstDate=first;data.interval=interval;distribute();persist();
+}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBox').style.display='block'});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installBox').style.display='none'});
+</script>
+</body></html>
